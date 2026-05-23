@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nada Sobre Gestão — Você realmente sabe gerir?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --preto: #0A0A0A;
+    --preto2: #141414;
+    --cinza: #2A2A2A;
+    --offwhite: #F5F2EB;
+    --vermelho: #D93025;
+    --amarelo: #F5C842;
+    --cinza-texto: #888;
+    --linha: #222;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--preto);
+    color: var(--offwhite);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* BARRA TOPO — vermelho */
+  .barra-topo {
+    height: 4px;
+    background: var(--vermelho);
+    width: 100%;
+  }
+
+  /* HEADER FIXO */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .header-logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-nada {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--offwhite);
+    letter-spacing: 0.05em;
+  }
+
+  .logo-sobre {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--cinza-texto);
+    letter-spacing: 0.2em;
+  }
+
+  .logo-gestao {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--amarelo);
+    letter-spacing: 0.05em;
+  }
+
+  .header-handle {
+    font-size: 0.65rem;
+    color: #444;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ===== INTRO ===== */
+  #intro {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .intro-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--vermelho);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .intro-tag::before,
+  .intro-tag::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--vermelho);
+    opacity: 0.5;
+  }
+
+  .intro-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.3rem;
+    color: var(--offwhite);
+  }
+
+  .intro-headline .red { color: var(--vermelho); }
+  .intro-headline .yellow { color: var(--amarelo); }
+
+  .intro-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--cinza-texto);
+    margin: 1.5rem 0 0.5rem;
+    line-height: 1.4;
+  }
+
+  .tagline-bloco {
+    margin: 2rem auto;
+    max-width: 420px;
+    border-left: 3px solid var(--vermelho);
+    padding: 0.8rem 1rem;
+    text-align: left;
+    background: rgba(217,48,37,0.05);
+  }
+
+  .tagline-bloco p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.95rem;
+    color: var(--offwhite);
+    line-height: 1.6;
+  }
+
+  .tagline-bloco span {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--amarelo);
+    letter-spacing: 0.2em;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .btn-comecar {
+    background: var(--vermelho);
+    color: var(--offwhite);
+    border: none;
+    padding: 1rem 3rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-comecar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s;
+  }
+
+  .btn-comecar:hover::after { transform: scaleX(1); }
+  .btn-comecar:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(217,48,37,0.4); }
+  .btn-comecar:active { transform: translateY(0); }
+
+  .aviso {
+    margin-top: 1.2rem;
+    font-size: 0.68rem;
+    color: #444;
+    letter-spacing: 0.06em;
+    font-style: italic;
+  }
+
+  /* linha deco */
+  .deco {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--cinza), transparent);
+    margin: 2rem auto;
+  }
+
+  /* ===== QUIZ ===== */
+  #quiz {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem 1.5rem 4rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .progress-wrap {
+    margin-bottom: 2.5rem;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--cinza-texto);
+    text-transform: uppercase;
+  }
+
+  .progress-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--amarelo);
+    letter-spacing: 0.1em;
+  }
+
+  .progress-track {
+    height: 2px;
+    background: var(--cinza);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--vermelho);
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .q-numero {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--vermelho);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .q-texto {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 5vw, 2.3rem);
+    line-height: 1.25;
+    color: var(--offwhite);
+    margin-bottom: 2rem;
+    min-height: 100px;
+  }
+
+  .opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .opcao {
+    background: var(--preto2);
+    border: 1px solid var(--linha);
+    border-left: 3px solid transparent;
+    padding: 1rem 1.2rem;
+    text-align: left;
+    color: #777;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  .opcao:hover {
+    border-left-color: var(--amarelo);
+    color: var(--offwhite);
+    background: #161616;
+  }
+
+  .opcao.selecionada {
+    border-left-color: var(--amarelo);
+    border-color: var(--cinza);
+    border-left-width: 3px;
+    color: var(--offwhite);
+    background: #161616;
+  }
+
+  .opcao-letra {
+    color: var(--amarelo);
+    margin-right: 0.7rem;
+    font-weight: 500;
+  }
+
+  .btn-proxima {
+    margin-top: 2rem;
+    background: transparent;
+    border: 1px solid var(--cinza);
+    border-bottom: 2px solid var(--amarelo);
+    color: var(--amarelo);
+    padding: 0.9rem 2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: none;
+    width: 100%;
+  }
+
+  .btn-proxima:hover {
+    background: var(--amarelo);
+    color: var(--preto);
+    border-color: var(--amarelo);
+  }
+
+  /* ===== RESULTADO ===== */
+  #resultado {
+    display: none;
+    min-height: 100vh;
+    padding: 3rem 1.5rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .res-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--vermelho);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .res-pontos {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--linha);
+    padding-bottom: 1.5rem;
+  }
+
+  .pontos-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--amarelo);
+    line-height: 1;
+  }
+
+  .pontos-label {
+    font-size: 0.7rem;
+    color: #444;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: 0.8rem;
+  }
+
+  .res-titulo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--offwhite);
+  }
+
+  .res-titulo .red { color: var(--vermelho); }
+  .res-titulo .yellow { color: var(--amarelo); }
+
+  .res-desc {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    color: var(--cinza-texto);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Convite */
+  .convite-bloco {
+    border: 1px solid var(--linha);
+    border-top: 3px solid var(--amarelo);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    background: #0f0f0f;
+  }
+
+  .convite-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: var(--amarelo);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .convite-texto {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: var(--offwhite);
+    line-height: 1.5;
+    margin-bottom: 1.2rem;
+  }
+
+  .btn-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    background: var(--vermelho);
+    color: var(--offwhite);
+    text-decoration: none;
+    padding: 1.1rem 2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.15em;
+    transition: all 0.2s;
+    width: 100%;
+  }
+
+  .btn-whatsapp:hover {
+    background: #b52920;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(217,48,37,0.4);
+  }
+
+  .btn-whatsapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .res-rodape {
+    border-top: 1px solid var(--linha);
+    padding-top: 2rem;
+    margin-top: 2rem;
+  }
+
+  .res-rodape p {
+    font-size: 0.65rem;
+    color: #333;
+    letter-spacing: 0.08em;
+    line-height: 2;
+  }
+
+  .res-rodape strong {
+    color: var(--amarelo);
+    font-weight: normal;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Animações */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+  .fade-in-2 { opacity: 0; animation: fadeUp 0.5s ease 0.12s forwards; }
+  .fade-in-3 { opacity: 0; animation: fadeUp 0.5s ease 0.24s forwards; }
+  .fade-in-4 { opacity: 0; animation: fadeUp 0.5s ease 0.36s forwards; }
+
+  @media (max-width: 400px) {
+    .intro-headline { font-size: 3rem; }
+    .q-texto { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="barra-topo"></div>
+
+<header class="header">
+  <div class="header-logo">
+    <span class="logo-nada">NADA</span>
+    <span class="logo-sobre">SOBRE</span>
+    <span class="logo-gestao">GESTÃO</span>
+  </div>
+  <span class="header-handle">@nadassobregestao</span>
+</header>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-tag">Diagnóstico · 5 perguntas · sem filtro</div>
+
+  <h1 class="intro-headline fade-in">
+    VOCÊ<br>
+    <span class="red">REALMENTE</span><br>
+    <span class="yellow">SABE GERIR?</span>
+  </h1>
+
+  <p class="intro-sub fade-in-2">
+    Ou só acha que sabe?
+  </p>
+
+  <div class="deco"></div>
+
+  <div class="tagline-bloco fade-in-3">
+    <p>Análises sérias. Conclusões óbvias. Ironia gratuita.</p>
+    <span>O que os gigantes ensinam — e o PME ignora</span>
+  </div>
+
+  <button class="btn-comecar fade-in-4" onclick="iniciarQuiz()">
+    Descobrir agora →
+  </button>
+
+  <p class="aviso fade-in-4">* O resultado pode ser desconfortável. É intencional.</p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span class="progress-label">Progresso</span>
+      <span class="progress-num" id="progressNum">1 / 5</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="q-numero" id="qNumero">PERGUNTA 01</div>
+  <div class="q-texto" id="qTexto"></div>
+  <div class="opcoes" id="opcoes"></div>
+  <button class="btn-proxima" id="btnProxima" onclick="proximaPergunta()">
+    Próxima pergunta →
+  </button>
+</section>
+
+<!-- RESULTADO -->
+<section id="resultado">
+  <div class="res-tag">Seu diagnóstico · Nada Sobre Gestão</div>
+
+  <div class="res-pontos">
+    <div class="pontos-num" id="pontosNum">0</div>
+    <div class="pontos-label">pontos<br>de 15</div>
+  </div>
+
+  <h2 class="res-titulo" id="resTitulo"></h2>
+  <p class="res-desc" id="resDesc"></p>
+
+  <div class="convite-bloco">
+    <div class="convite-label">→ Próximo passo</div>
+    <p class="convite-texto" id="conviteTexto"></p>
+    <a href="https://chat.whatsapp.com/BWWpOnqVVkJIYbrx7RhVzo?mode=gi_t" class="btn-whatsapp" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Entrar no Grupo · WhatsApp
+    </a>
+  </div>
+
+  <div class="res-rodape">
+    <p>
+      <strong>NADA SOBRE GESTÃO</strong><br>
+      Análises sérias. Conclusões óbvias. Ironia gratuita.<br>
+      @nadassobregestao · 2026
+    </p>
+  </div>
+</section>
+
+<script>
+const perguntas = [
+  {
+    texto: "Quando algo dá errado na sua empresa, o que você faz primeiro?",
+    opcoes: [
+      { letra: "A", texto: "Analiso os dados antes de qualquer coisa", pontos: 3 },
+      { letra: "B", texto: "Convoco uma reunião de emergência", pontos: 1 },
+      { letra: "C", texto: "Culpo o mercado ou a equipe", pontos: 0 },
+      { letra: "D", texto: "Peço um relatório pra entender o que houve", pontos: 2 }
+    ]
+  },
+  {
+    texto: "Como você define uma boa reunião?",
+    opcoes: [
+      { letra: "A", texto: "A que não aconteceu", pontos: 3 },
+      { letra: "B", texto: "A que termina com decisão tomada", pontos: 2 },
+      { letra: "C", texto: "A que todo mundo participou", pontos: 1 },
+      { letra: "D", texto: "A que tem PowerPoint bonito", pontos: 0 }
+    ]
+  },
+  {
+    texto: "O que é gestão pra você?",
+    opcoes: [
+      { letra: "A", texto: "Controlar pessoas e processos", pontos: 1 },
+      { letra: "B", texto: "Criar ambiente pra equipe performar", pontos: 3 },
+      { letra: "C", texto: "Bater metas a qualquer custo", pontos: 1 },
+      { letra: "D", texto: "Ainda estou descobrindo", pontos: 2 }
+    ]
+  },
+  {
+    texto: "Quando você ouve \"cultura organizacional\", pensa:",
+    opcoes: [
+      { letra: "A", texto: "Papo de RH sem resultado prático", pontos: 0 },
+      { letra: "B", texto: "Base de tudo numa empresa", pontos: 3 },
+      { letra: "C", texto: "Algo que só empresa grande precisa", pontos: 1 },
+      { letra: "D", texto: "Mural de valores na parede", pontos: 0 }
+    ]
+  },
+  {
+    texto: "O que te trouxe até aqui?",
+    opcoes: [
+      { letra: "A", texto: "Quero melhorar minha gestão de verdade", pontos: 3 },
+      { letra: "B", texto: "Curiosidade pelo conteúdo irônico", pontos: 2 },
+      { letra: "C", texto: "Alguém me indicou", pontos: 2 },
+      { letra: "D", texto: "Erro de clique — mas fiquei interessado", pontos: 3 }
+    ]
+  }
+];
+
+const resultados = [
+  {
+    min: 0, max: 5,
+    titulo: 'GESTOR DE <span class="red">INTENÇÃO</span>',
+    desc: "Você tem boa vontade. Isso conta. O problema é que boa vontade não paga folha, não retém talento e não escala negócio. A notícia boa: quem reconhece onde está, já está à frente de 70% dos gestores por aí.",
+    convite: "O grupo foi feito pra você. Vem aprender o que ninguém vai te dizer na cara — sem papinho corporativo, sem clichê de LinkedIn."
+  },
+  {
+    min: 6, max: 9,
+    titulo: 'GESTOR DE <span class="yellow">REUNIÃO</span>',
+    desc: "Você sabe que existe um problema. Sabe que reunião não é solução. Mas ainda busca consenso antes de agir. Esse meio-termo é confortável — e é exatamente onde a maioria empaca para sempre.",
+    convite: "No grupo, a gente não busca consenso. A gente busca resultado. Diferença sutil. Impacto absurdo. Entra."
+  },
+  {
+    min: 10, max: 12,
+    titulo: 'GESTOR DE <span class="yellow">VERDADE</span>',
+    desc: "Você pensa certo. O risco é achar que pensar certo é suficiente. Os melhores gestores não tinham as respostas certas — tinham as perguntas certas. E faziam isso em comunidade.",
+    convite: "Você vai se sentir em casa. E provavelmente vai incomodar todo mundo — no bom sentido. Bem-vindo."
+  },
+  {
+    min: 13, max: 15,
+    titulo: '<span class="red">SUSPEITAMENTE</span> BOM',
+    desc: "Ou você realmente entende de gestão, ou é bom em responder questionários. De qualquer forma, o grupo precisa de gente como você — pra elevar o nível da conversa.",
+    convite: "Vem provar que não foi sorte. O grupo está esperando — e vai te questionar tanto quanto você questionou esse quiz."
+  }
+];
+
+let atual = 0;
+let totalPontos = 0;
+let pontosSelecionados = null;
+
+function iniciarQuiz() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  renderPergunta();
+}
+
+function renderPergunta() {
+  const p = perguntas[atual];
+  const num = String(atual + 1).padStart(2, '0');
+
+  document.getElementById('qNumero').textContent = `PERGUNTA ${num}`;
+  document.getElementById('progressNum').textContent = `${atual + 1} / ${perguntas.length}`;
+  document.getElementById('progressFill').style.width = `${(atual / perguntas.length) * 100}%`;
+  document.getElementById('btnProxima').style.display = 'none';
+  pontosSelecionados = null;
+
+  // Animate question
+  const qEl = document.getElementById('qTexto');
+  qEl.style.opacity = '0';
+  qEl.textContent = p.texto;
+  setTimeout(() => { qEl.style.transition = 'opacity 0.3s'; qEl.style.opacity = '1'; }, 10);
+
+  const container = document.getElementById('opcoes');
+  container.innerHTML = '';
+
+  p.opcoes.forEach((op, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opcao';
+    btn.innerHTML = `<span class="opcao-letra">${op.letra})</span>${op.texto}`;
+    btn.style.opacity = '0';
+    btn.style.transform = 'translateY(8px)';
+    btn.onclick = () => selecionarOpcao(btn, op.pontos, container);
+    container.appendChild(btn);
+    setTimeout(() => {
+      btn.style.transition = 'opacity 0.3s, transform 0.3s';
+      btn.style.opacity = '1';
+      btn.style.transform = 'translateY(0)';
+    }, 80 + i * 60);
+  });
+}
+
+function selecionarOpcao(btn, pontos, container) {
+  container.querySelectorAll('.opcao').forEach(o => o.classList.remove('selecionada'));
+  btn.classList.add('selecionada');
+  pontosSelecionados = pontos;
+  document.getElementById('btnProxima').style.display = 'block';
+}
+
+function proximaPergunta() {
+  if (pontosSelecionados === null) return;
+  totalPontos += pontosSelecionados;
+  atual++;
+
+  if (atual >= perguntas.length) {
+    mostrarResultado();
+  } else {
+    renderPergunta();
+  }
+}
+
+function mostrarResultado() {
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('resultado').style.display = 'block';
+
+  const res = resultados.find(r => totalPontos >= r.min && totalPontos <= r.max);
+
+  // Count up
+  const el = document.getElementById('pontosNum');
+  let c = 0;
+  const iv = setInterval(() => {
+    c++;
+    el.textContent = c;
+    if (c >= totalPontos) clearInterval(iv);
+  }, 100);
+
+  document.getElementById('resTitulo').innerHTML = res.titulo;
+  document.getElementById('resDesc').textContent = res.desc;
+  document.getElementById('conviteTexto').textContent = res.convite.replace(/<[^>]+>/g, '');
+
+  // Fade in result
+  const resEl = document.getElementById('resultado');
+  resEl.style.opacity = '0';
+  setTimeout(() => {
+    resEl.style.transition = 'opacity 0.6s ease';
+    resEl.style.opacity = '1';
+  }, 50);
+}
+</script>
+</body>
+</html>
